@@ -1,56 +1,126 @@
-# Welcome to your Expo app 👋
+# 🚀 Kickoff
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, production-ready React Native starter with **Expo 55**, **NativeWind v5**, and **Gluestack UI v5**.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- 🎨 **NativeWind v5** - Tailwind CSS for React Native
+- 🧩 **Gluestack UI v5** - 20+ universal components
+- 🌓 **Dark Mode** - System + manual toggle with persistence
+- 📱 **Safe Areas** - Automatic notch/home indicator handling
+- 🎯 **TypeScript** - Full type safety
+- 🗂️ **Expo Router** - File-based routing
+- ♿ **Accessible** - ARIA support built-in
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🏃 Quick Start
 
 ```bash
-npm run reset-project
+# Install
+npm install
+
+# Run
+npx expo start
+
+# Platform
+# i - iOS | a - Android | w - Web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📦 Components
 
-### Other setup steps
+### Layout
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+`Box` `VStack` `HStack` `Card`
 
-## Learn more
+### Typography
 
-To learn more about developing your project with Expo, look at the following resources:
+`Text` `Heading`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Forms
 
-## Join the community
+`Button` `Input` `Textarea` `FormControl` `Radio` `Select` `Slider` `Switch` `Calendar`
 
-Join our community of developers creating universal apps.
+### UI
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+`Badge` `Avatar` `Icon` `Link` `Pressable`
+
+## 💻 Usage
+
+```tsx
+import { VStack } from '@/components/ui/vstack';
+import { Button, ButtonText } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+
+export default function Screen() {
+  return (
+    <VStack className="flex-1 p-4 bg-background" space="md">
+      <Text className="text-2xl font-bold">Hello World</Text>
+      <Button>
+        <ButtonText>Click Me</ButtonText>
+      </Button>
+    </VStack>
+  );
+}
+```
+
+## 🎨 Styling
+
+### Tailwind Classes
+
+```tsx
+<Box className="p-4 bg-white dark:bg-gray-900 rounded-lg">
+  <Text className="text-xl font-bold">Styled with Tailwind</Text>
+</Box>
+```
+
+### Dark Mode
+
+```tsx
+// Auto dark mode
+<View className="bg-white dark:bg-gray-900">
+  <Text className="text-black dark:text-white">Text</Text>
+</View>;
+
+// Manual toggle
+import ThemeToggle from '@/components/theme-toggle';
+<ThemeToggle />;
+```
+
+### Safe Areas
+
+```tsx
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+<SafeAreaView className="flex-1">
+  <VStack className="pt-safe px-4">{/* Safe from notch */}</VStack>
+</SafeAreaView>;
+```
+
+## 📁 Structure
+
+```
+src/
+├── app/              # Screens
+├── components/
+│   ├── ui/          # Gluestack components
+│   ├── examples/    # Demos
+│   └── ...
+├── utils/           # Utilities
+└── global.css       # Styles
+```
+
+## 🔧 Add Components
+
+```bash
+npx gluestack-ui@alpha add modal toast alert-dialog
+```
+
+## 📚 Resources
+
+- [Gluestack UI](https://gluestack.io/ui/docs)
+- [NativeWind](https://www.nativewind.dev/)
+- [Expo](https://docs.expo.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+
+## 📄 License
+
+MIT
